@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../database');
 
-// 1. CADASTRAR um livro
+
 router.post('/', (req, res) => {
     const { nome, autores, data_publicacao, qtd_paginas, num_edicao, categoria, status } = req.body;
     const sql = `INSERT INTO livros (nome, autores, data_publicacao, qtd_paginas, num_edicao, categoria, status) 
@@ -14,7 +14,7 @@ router.post('/', (req, res) => {
     });
 });
 
-// 2. LISTAR TODOS os livros
+
 router.get('/', (req, res) => {
     db.all("SELECT * FROM livros", [], (err, rows) => {
         if (err) return res.status(500).json({ erro: err.message });
@@ -24,7 +24,7 @@ router.get('/', (req, res) => {
     });
 });
 
-// 3. LISTAR POR NOME (busca por parte do nome)
+
 router.get('/busca/:nome', (req, res) => {
     const termo = `%${req.params.nome}%`;
     db.all("SELECT * FROM livros WHERE nome LIKE ?", [termo], (err, rows) => {
@@ -33,7 +33,7 @@ router.get('/busca/:nome', (req, res) => {
     });
 });
 
-// 4. LISTAR A QUANTIDADE DE CÓPIAS (agrupado por nome e edição)
+
 router.get('/copias', (req, res) => {
     const sql = `SELECT nome, num_edicao, COUNT(*) as quantidade 
                  FROM livros 
@@ -46,7 +46,7 @@ router.get('/copias', (req, res) => {
     });
 });
 
-// 5. ATUALIZAR dados de um livro
+
 router.put('/:id', (req, res) => {
     const { nome, autores, data_publicacao, qtd_paginas, num_edicao, categoria, status } = req.body;
     const sql = `UPDATE livros SET nome=?, autores=?, data_publicacao=?, qtd_paginas=?, num_edicao=?, categoria=?, status=? 
@@ -58,7 +58,7 @@ router.put('/:id', (req, res) => {
     });
 });
 
-// 6. APAGAR um livro
+
 router.delete('/:id', (req, res) => {
     db.run("DELETE FROM livros WHERE id = ?", [req.params.id], (err) => {
         if (err) return res.status(400).json({ erro: err.message });

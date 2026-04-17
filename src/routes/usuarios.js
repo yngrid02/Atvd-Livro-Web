@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const db = require('../database');
 
-// CADASTRAR um usuário
 router.post('/', (req, res) => {
     const { nome, cpf, telefone, email } = req.body;
     const sql = `INSERT INTO usuarios (nome, cpf, telefone, email) VALUES (?, ?, ?, ?)`;
@@ -13,7 +12,7 @@ router.post('/', (req, res) => {
     });
 });
 
-// LISTAR POR CPF (busca exata)
+
 router.get('/cpf/:cpf', (req, res) => {
     const sql = `SELECT * FROM usuarios WHERE cpf = ?`;
     db.get(sql, [req.params.cpf], (err, row) => {
@@ -26,7 +25,7 @@ router.get('/cpf/:cpf', (req, res) => {
     });
 });
 
-// APAGAR um usuário
+
 router.delete('/:id', (req, res) => {
     db.run(`DELETE FROM usuarios WHERE id = ?`, [req.params.id], (err) => {
         if (err) return res.status(400).json({ erro: err.message });

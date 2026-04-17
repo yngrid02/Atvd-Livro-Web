@@ -1,11 +1,9 @@
 const sqlite3 = require('sqlite3').verbose();
 
-// Cria o arquivo do banco de dados (ou abre se já existir)
 const db = new sqlite3.Database('./database.db');
 
-// Criar as tabelas
 db.serialize(() => {
-    // Tabela de Livros
+    
     db.run(`CREATE TABLE IF NOT EXISTS livros (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nome TEXT NOT NULL,
@@ -17,7 +15,7 @@ db.serialize(() => {
         status TEXT NOT NULL
     )`);
 
-    // Tabela de Usuários
+  
     db.run(`CREATE TABLE IF NOT EXISTS usuarios (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nome TEXT NOT NULL,
@@ -26,7 +24,7 @@ db.serialize(() => {
         email TEXT UNIQUE NOT NULL
     )`);
 
-    // Tabela de Empréstimos
+    
     db.run(`CREATE TABLE IF NOT EXISTS emprestimos (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         id_livro INTEGER NOT NULL,
@@ -38,7 +36,6 @@ db.serialize(() => {
         FOREIGN KEY (id_usuario) REFERENCES usuarios(id)
     )`);
 
-    // --- CODIGO PARA MOSTRAR AS TABELAS NO TERMINAL ---
     db.all("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'", [], (err, tables) => {
         if (err) {
             console.error("Erro ao listar tabelas:", err);
